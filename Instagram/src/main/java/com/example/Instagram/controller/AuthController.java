@@ -2,10 +2,12 @@ package com.example.Instagram.controller;
 
 import com.example.Instagram.dto.*;
 import com.example.Instagram.service.AuthService;
+import com.example.Instagram.service.CloudinaryService;
 import com.example.Instagram.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 
@@ -16,8 +18,15 @@ public class AuthController {
 
     private final AuthService authService;
     private final UserService userService;
+    private final CloudinaryService cloudinaryService;
 
     // --- Registration Endpoints ---
+    @PostMapping("/avatar")
+    public ResponseEntity<Map<String, String>> uploadRegistrationAvatar(@RequestParam("file") MultipartFile file) {
+        CloudinaryService.validateAvatarFile(file);
+        String url = cloudinaryService.uploadAvatar(file);
+        return ResponseEntity.ok(Map.of("profilePic", url));
+    }
     @PostMapping("/register/send-otp")
     public ResponseEntity<OtpResponse> sendRegistrationOtp(@RequestBody RegisterRequest request) {
         return ResponseEntity.ok(authService.sendRegistrationOtp(request));

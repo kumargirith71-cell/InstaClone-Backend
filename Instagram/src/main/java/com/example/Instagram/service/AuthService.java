@@ -44,6 +44,13 @@ public class AuthService {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
+    private String normalizeProfilePic(String profilePic) {
+        if (profilePic == null || profilePic.isBlank()) {
+            return null;
+        }
+        return profilePic.trim();
+    }
+
     private String generateOtp() {
         return String.format("%06d", SECURE_RANDOM.nextInt(1_000_000));
     }
@@ -199,6 +206,7 @@ public class AuthService {
 
         request.setUsername(username);
         request.setEmail(email);
+        request.setProfilePic(normalizeProfilePic(request.getProfilePic()));
 
         request.setPassword(
                 passwordEncoder.encode(request.getPassword())
@@ -315,7 +323,7 @@ public class AuthService {
                 )
                 .email(email)
                 .password(pending.getPassword())
-                .profilePic(null)
+                .profilePic(normalizeProfilePic(pending.getProfilePic()))
                 .bio("Welcome to my Instagram!")
                 .provider("LOCAL")
                 .build();
@@ -364,7 +372,7 @@ public class AuthService {
                 )
                 .email(normalizeEmail(request.getEmail()))
                 .password(passwordEncoder.encode(request.getPassword()))
-                .profilePic(null)
+                .profilePic(normalizeProfilePic(request.getProfilePic()))
                 .bio("Welcome to my Instagram!")
                 .provider("LOCAL")
                 .build();

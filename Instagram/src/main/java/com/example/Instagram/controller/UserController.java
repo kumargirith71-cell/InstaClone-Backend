@@ -79,7 +79,8 @@ public class UserController {
     // Avatar upload via Cloudinary
     @PostMapping("/users/avatar")
     public ResponseEntity<Map<String, String>> uploadAvatar(@RequestParam("file") MultipartFile file) {
-        String url = cloudinaryService.uploadFile(file);
+        CloudinaryService.validateAvatarFile(file);
+        String url = cloudinaryService.uploadAvatar(file);
         return ResponseEntity.ok(Map.of("profilePic", url));
     }
 }
