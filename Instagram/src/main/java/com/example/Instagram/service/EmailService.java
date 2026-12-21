@@ -17,7 +17,7 @@ public class EmailService {
     private JavaMailSender mailSender;
 
     public void sendRegistrationOtp(String toEmail, String name, String otp) {
-        String subject = "Your Instagram Verification Code: " + otp;
+        String subject = "Your Instagram Verification Code: " ;
         String html = buildEmailTemplate(
                 name != null && !name.isBlank() ? name : "User",
                 otp,
@@ -27,7 +27,7 @@ public class EmailService {
     }
 
     public void sendForgotPasswordOtp(String toEmail, String name, String otp) {
-        String subject = "Instagram Password Reset Code: " + otp;
+        String subject = "Instagram Password Reset Code: " ;
         String html = buildEmailTemplate(
                 name != null && !name.isBlank() ? name : "User",
                 otp,
@@ -37,9 +37,9 @@ public class EmailService {
     }
 
     private void send(String toEmail, String subject, String htmlContent, String otp, String type) {
-        // Always log OTP prominently in console for developer/tester access
+
         log.info("=================================================================");
-        log.info("[EMAIL OTP DISPATCH] Action: {} | To: {} | Code: {}", type, toEmail, otp);
+        log.info("[EMAIL OTP DISPATCH] Processing {} email request", type);
         log.info("=================================================================");
 
         if (mailSender != null) {
